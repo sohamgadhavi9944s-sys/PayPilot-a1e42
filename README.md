@@ -11,6 +11,15 @@ npm run dev
 
 The development command starts Vite and the private, local API server together. The API server binds to `127.0.0.1`; Vite proxies `/api` requests to it. For a production build, run `npm run build` and then `npm start` (the server binds to `0.0.0.0` by default; set `HOST` to override).
 
+## Deploy your own copy
+
+| Free host | Link |
+| --- | --- |
+| Vercel | [Deploy with Vercel](https://vercel.com/new/clone?repository-url=https://github.com/sohamgadhavi9944s-sys/paypilot) |
+| Netlify | [Deploy to Netlify](https://app.netlify.com/start/deploy?repository=https://github.com/sohamgadhavi9944s-sys/paypilot) |
+
+The Netlify button creates a public PayPilot demo. Supabase and Gemini credentials can be entered under the host's environment settings after deployment.
+
 ## What works
 
 - Add and search leads; track New, Contacted, Proposal, and Client stages.
