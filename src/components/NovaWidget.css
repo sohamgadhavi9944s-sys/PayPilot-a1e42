@@ -1,0 +1,53 @@
+.nova-fab {
+  position: fixed; right: 23px; bottom: 20px; z-index: 25;
+  width: 76px; height: 76px; padding: 0; border: 1px solid #a9a4ff7a;
+  border-radius: 50%; background: radial-gradient(circle at 40% 28%,#252c54 0,#141a37 62%,#11162a);
+  display: grid; place-items: center; isolation: isolate;
+  box-shadow: 0 10px 33px #3636a337, inset 0 1px 1px #ffffff21;
+  transition: transform .24s cubic-bezier(.2,.8,.2,1.15), box-shadow .24s ease;
+  animation: nova-float 4.2s ease-in-out infinite;
+}
+.nova-fab:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 14px 40px #3636a34d, inset 0 1px 1px #ffffff2d; }
+.nova-fab:active { transform: scale(.96); }
+.nova-fab-open { animation: none; width: 56px; height: 56px; }
+.nova-fab-open .nova-creature { width: 54px; height: 54px; }
+.nova-fab-aura { position: absolute; inset: -7px; z-index: -1; border: 1px solid #8580ff4d; border-radius: 50%; animation: nova-pulse 3.2s ease-in-out infinite; }
+.nova-fab-aura::after { content: ''; position: absolute; inset: 5px; border: 1px solid #74dbff20; border-radius: 50%; }
+.nova-creature { width: 76px; height: 76px; position: relative; z-index: 1; overflow: visible; filter: drop-shadow(0 4px 9px #5e64ff44); }
+.nova-creature ellipse:nth-of-type(2),.nova-creature ellipse:nth-of-type(3) { transform-box: fill-box; transform-origin: center; animation: nova-blink 6.4s ease-in-out infinite; }
+.nova-tooltip { position: absolute; right: 89px; top: 23px; min-height: 31px; padding: 0 10px; border: 1px solid #393b68; border-radius: 7px; color: #e4e4ff; background: #191d37; box-shadow: 0 6px 20px #0d102838; display: flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 10px; opacity: 0; transform: translateX(5px); pointer-events: none; transition: .18s ease; }
+.nova-tooltip svg { color: #a6a2ff; }.nova-fab:hover .nova-tooltip { opacity: 1; transform: translateX(0); }
+
+.nova-window {
+  position: fixed; right: 23px; bottom: 109px; z-index: 24;
+  width: min(368px,calc(100vw - 28px)); height: min(535px,calc(100vh - 140px));
+  border: 1px solid #6864a366; border-radius: 15px; overflow: hidden;
+  background: radial-gradient(ellipse at 80% 0,#3b3b7740,transparent 44%),linear-gradient(155deg,#191c38 0%,#13172d 52%,#11172b 100%);
+  color: #f1f1ff; box-shadow: 0 24px 80px #11132973,0 0 30px #6764dc1c;
+  display: flex; flex-direction: column; backdrop-filter: blur(22px);
+  animation: nova-window-in .25s cubic-bezier(.2,.75,.25,1) both;
+}
+.nova-header { min-height: 73px; padding: 9px 12px 9px 10px; border-bottom: 1px solid #ffffff12; background: #ffffff05; display: flex; align-items: center; gap: 7px; }
+.nova-header-creature { width: 52px; height: 52px; flex: 0 0 52px; border: 1px solid #8581ff44; border-radius: 50%; background: radial-gradient(circle at 45% 32%,#323960,#191d38 74%); display: grid; place-items: center; box-shadow: inset 0 0 15px #8b88ff17,0 0 18px #6663ff12; }
+.nova-header-creature .nova-creature { width: 48px; height: 48px; }
+.nova-heading { flex: 1; display: grid; gap: 4px; }.nova-heading strong { color: #fafaff; font-size: 11px; letter-spacing: .11em; }.nova-heading > span { color: #aaaed0; display: flex; align-items: center; gap: 5px; font-size: 9px; }.nova-heading i { width: 5px; height: 5px; border-radius: 50%; background: #8fe9c1; box-shadow: 0 0 8px #8fe9c1; }
+.nova-window-button { width: 27px; height: 27px; border: 1px solid transparent; border-radius: 6px; color: #a9acce; background: transparent; display: grid; place-items: center; transition: .16s ease; }.nova-window-button:hover { border-color: #ffffff1c; color: #fff; background: #ffffff0b; }
+.nova-message-list { flex: 1; overflow: auto; padding: 15px 13px 10px; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #4c4c70 transparent; }
+.nova-date-divider { margin: 1px 0 15px; display: flex; align-items: center; gap: 9px; color: #737798; font-size: 8px; letter-spacing: .13em; }.nova-date-divider::before,.nova-date-divider::after { content: ''; height: 1px; flex: 1; background: #ffffff0e; }
+.nova-message { max-width: 93%; margin: 0 0 11px; display: flex; align-items: flex-end; gap: 6px; animation: nova-message-in .22s ease both; }.nova-message.from-user { margin-left: auto; justify-content: flex-end; }
+.nova-message-avatar { width: 21px; height: 21px; flex: 0 0 21px; margin-bottom: 3px; border: 1px solid #8d89ff39; border-radius: 50%; color: #b8b3ff; background: #33305a; display: grid; place-items: center; }
+.nova-bubble { max-width: 100%; padding: 9px 10px; border: 1px solid #ffffff11; border-radius: 10px 10px 10px 3px; color: #e2e4f4; background: #ffffff0b; font-size: 10px; line-height: 1.65; box-shadow: inset 0 1px 0 #ffffff08; }.from-user .nova-bubble { border-color: #6665c459; border-radius: 10px 10px 3px 10px; color: #f5f4ff; background: linear-gradient(145deg,#5451ad,#403e87); }
+.nova-bubble p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }.copy-draft { margin-top: 9px; padding: 5px 7px; border: 1px solid #9994ff32; border-radius: 5px; color: #c1beff; background: #6965d71a; display: flex; align-items: center; gap: 5px; font-size: 8px; }.copy-draft:hover { background: #6965d731; }
+.nova-typing { width: fit-content; margin: 3px 0 8px 25px; padding: 9px 10px; border: 1px solid #ffffff10; border-radius: 10px; background: #ffffff08; display: flex; align-items: center; gap: 4px; }.nova-typing > span { width: 4px; height: 4px; border-radius: 50%; background: #b2acff; animation: typing-dot .9s ease-in-out infinite alternate; }.nova-typing > span:nth-child(2) { animation-delay: .15s; }.nova-typing > span:nth-child(3) { animation-delay: .3s; }.nova-typing small { margin-left: 4px; color: #9b9fbe; font-size: 8px; }
+.nova-suggestions { margin: 5px 0 3px 27px; display: flex; flex-wrap: wrap; gap: 6px; }.nova-suggestions button { padding: 6px 8px; border: 1px solid #8580ed45; border-radius: 14px; color: #c3c0ff; background: #7975e60c; font-size: 8px; transition: .15s ease; }.nova-suggestions button:hover { border-color: #aaa5ff9c; background: #7975e61b; }
+.nova-composer { min-height: 52px; margin: 0 11px 7px; padding: 5px 5px 5px 10px; border: 1px solid #7471b15c; border-radius: 8px; background: #0d1227aa; display: flex; align-items: center; gap: 5px; transition: border .18s ease,box-shadow .18s ease; }.nova-composer:focus-within { border-color: #9995ffad; box-shadow: 0 0 0 3px #7975e619; }.nova-composer input { min-width: 0; flex: 1; height: 35px; border: 0; outline: 0; color: #f0efff; background: transparent; font-size: 10px; }.nova-composer input::placeholder { color: #7f84a5; }.nova-clear,.nova-send { width: 30px; height: 30px; flex: 0 0 30px; border: 0; border-radius: 6px; display: grid; place-items: center; }.nova-clear { color: #8e92b1; background: transparent; animation: dissolve-in .18s ease both; }.nova-send { color: #fff; background: linear-gradient(145deg,#7773f3,#625ed0); box-shadow: 0 3px 10px #5b58cc48; transition: .16s ease; }.nova-send:hover:not(:disabled) { transform: translateY(-1px); background: #8581ff; }.nova-send:disabled { color: #777a9e; background: #292e4c; box-shadow: none; cursor: not-allowed; }
+.nova-disclaimer { padding: 0 10px 10px; color: #747a9c; text-align: center; font-size: 7px; letter-spacing: .01em; }
+
+@keyframes nova-float { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-5px) rotate(1deg); } }
+@keyframes nova-pulse { 0%,100% { transform: scale(.97); opacity: .45; } 50% { transform: scale(1.05); opacity: .95; } }
+@keyframes nova-blink { 0%,44%,48%,100% { transform: scaleY(1); } 46% { transform: scaleY(.13); } }
+@keyframes nova-window-in { from { opacity: 0; transform: translateY(10px) scale(.98); filter: blur(2px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+@keyframes nova-message-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes typing-dot { to { opacity: .4; transform: translateY(-3px); } }
+@media(max-width:720px) { .nova-fab { right: 14px; bottom: 14px; width: 66px; height: 66px; }.nova-fab .nova-creature { width: 66px; height: 66px; }.nova-fab-open { width: 49px; height: 49px; }.nova-fab-open .nova-creature { width: 47px; height: 47px; }.nova-window { right: 10px; bottom: 89px; width: min(375px,calc(100vw - 20px)); height: min(540px,calc(100dvh - 112px)); }.nova-tooltip { right: 78px; top: 18px; } }
+@media(prefers-reduced-motion:reduce) { .nova-fab,.nova-fab-aura,.nova-creature ellipse,.nova-window,.nova-message,.nova-typing span { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
